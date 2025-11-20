@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finix Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              deepblue: "#02042a",
+              lightblue: "#2b84ea",
+              lightblue500: "#0b72e7",
+              greenlight: "#61cea6",
+              graytext: "#818597",
+              grayblue: "#344a6c",
+            },
+            fontFamily: {
+              mullish: ["Mulish", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body class="bg-gray-100 font-mullish flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-deepblue text-white flex flex-col justify-between">
+      <div>
+        <div class="p-5 border-b border-gray-700">
+          <h2 class="text-2xl font-bold text-center">Finix Admin</h2>
+        </div>
+        <nav class="mt-6 space-y-1 px-3">
+          <a
+            href="admin-dashboard.html"
+            class="block py-2.5 px-4 rounded bg-lightblue hover:bg-lightblue500 transition-all"
+            >Dashboard</a
+          >
+          <a
+            href="#users"
+            class="block py-2.5 px-4 rounded hover:bg-lightblue transition-all"
+            >Users</a
+          >
+          <a
+            href="#transactions"
+            class="block py-2.5 px-4 rounded hover:bg-lightblue transition-all"
+            >Transactions</a
+          >
+          <a
+            href="#products"
+            class="block py-2.5 px-4 rounded hover:bg-lightblue transition-all"
+            >Products</a
+          >
+          <a
+            href="#settings"
+            class="block py-2.5 px-4 rounded hover:bg-lightblue transition-all"
+            >Settings</a
+          >
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-gray-700">
+        <button
+          class="w-full py-2 bg-red-500 hover:bg-red-600 rounded text-white font-bold"
+        >
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8">
+      <!-- Header -->
+      <header class="flex justify-between items-center mb-8">
+        <h1 class="text-3xl font-bold text-gray-800">Admin Dashboard</h1>
+        <button
+          class="bg-lightblue text-white py-2 px-5 rounded hover:bg-lightblue500 transition-all"
+        >
+          + Add Product
+        </button>
+      </header>
+
+      <!-- Statistics Cards -->
+      <section
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10"
+      >
+        <div class="bg-white shadow-md p-6 rounded-lg text-center">
+          <h3 class="text-gray-600 text-lg font-semibold">Total Users</h3>
+          <p class="text-3xl font-bold text-lightblue mt-2">1,245</p>
+        </div>
+        <div class="bg-white shadow-md p-6 rounded-lg text-center">
+          <h3 class="text-gray-600 text-lg font-semibold">Monthly Revenue</h3>
+          <p class="text-3xl font-bold text-green-500 mt-2">₹2.8 Lakh</p>
+        </div>
+        <div class="bg-white shadow-md p-6 rounded-lg text-center">
+          <h3 class="text-gray-600 text-lg font-semibold">Active Plans</h3>
+          <p class="text-3xl font-bold text-lightblue mt-2">56</p>
+        </div>
+      </section>
+
+      <!-- Recent Transactions -->
+      <section
+        id="transactions"
+        class="bg-white shadow-md rounded-lg p-6 mb-10"
+      >
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-xl font-bold text-gray-800">Recent Transactions</h2>
+          <input
+            type="text"
+            placeholder="Search..."
+            class="border px-3 py-1 rounded w-48 focus:outline-none focus:ring-2 focus:ring-lightblue"
+          />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-lightblue text-white">
+              <tr>
+                <th class="p-3">User</th>
+                <th class="p-3">Amount</th>
+                <th class="p-3">Status</th>
+                <th class="p-3">Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b hover:bg-gray-50">
+                <td class="p-3">John Doe</td>
+                <td class="p-3">₹500</td>
+                <td class="p-3 text-green-600 font-semibold">Success</td>
+                <td class="p-3">Nov 12, 2025</td>
+              </tr>
+              <tr class="border-b hover:bg-gray-50">
+                <td class="p-3">Emma Smith</td>
+                <td class="p-3">₹350</td>
+                <td class="p-3 text-yellow-600 font-semibold">Pending</td>
+                <td class="p-3">Nov 10, 2025</td>
+              </tr>
+              <tr class="border-b hover:bg-gray-50">
+                <td class="p-3">David Wilson</td>
+                <td class="p-3">₹890</td>
+                <td class="p-3 text-red-600 font-semibold">Failed</td>
+                <td class="p-3">Nov 9, 2025</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Users Section -->
+      <section id="users" class="bg-white shadow-md rounded-lg p-6 mb-10">
+        <h2 class="text-xl font-bold text-gray-800 mb-4">User Management</h2>
+        <table class="w-full border-collapse text-left">
+          <thead class="bg-lightblue text-white">
+            <tr>
+              <th class="p-3">Name</th>
+              <th class="p-3">Email</th>
+              <th class="p-3">Role</th>
+              <th class="p-3">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b hover:bg-gray-50">
+              <td class="p-3">Aarav Patel</td>
+              <td class="p-3">aarav@finix.com</td>
+              <td class="p-3">User</td>
+              <td class="p-3 space-x-2">
+                <button
+                  class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600"
+                >
+                  Edit
+                </button>
+                <button
+                  class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+            <tr class="border-b hover:bg-gray-50">
+              <td class="p-3">Riya Mehta</td>
+              <td class="p-3">riya@finix.com</td>
+              <td class="p-3">Admin</td>
+              <td class="p-3 space-x-2">
+                <button
+                  class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600"
+                >
+                  Edit
+                </button>
+                <button
+                  class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Settings -->
+      <section id="settings" class="bg-white shadow-md rounded-lg p-6">
+        <h2 class="text-xl font-bold text-gray-800 mb-4">Site Settings</h2>
+        <form class="space-y-4">
+          <div>
+            <label class="block text-gray-700">Site Name</label>
+            <input
+              type="text"
+              value="Finix Finance"
+              class="border p-2 w-full rounded focus:ring-2 focus:ring-lightblue outline-none"
+            />
+          </div>
+          <div>
+            <label class="block text-gray-700">Admin Email</label>
+            <input
+              type="email"
+              value="admin@finix.com"
+              class="border p-2 w-full rounded focus:ring-2 focus:ring-lightblue outline-none"
+            />
+          </div>
+          <button
+            type="submit"
+            class="bg-lightblue text-white px-4 py-2 rounded hover:bg-lightblue500 transition-all"
+          >
+            Save Changes
+          </button>
+        </form>
+      </section>
+
+      <!-- Footer -->
+      <footer class="text-center text-gray-500 text-sm mt-12">
+        © Finix Admin Dashboard 2025
+      </footer>
+    </main>
+  </body>
+</html>

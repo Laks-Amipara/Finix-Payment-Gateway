@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login | Finix</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              deepblue: "#02042a",
+              lightblue: "#2b84ea",
+              lightblue500: "#0b72e7",
+              graytext: "#818597",
+              greenlight: "#61cea6",
+            },
+            fontFamily: {
+              mullish: ["Mulish", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body
+    class="min-h-screen flex items-center justify-center bg-gradient-to-br from-deepblue to-lightblue font-mullish"
+  >
+    <div
+      class="bg-white rounded-2xl shadow-2xl p-10 w-[380px] max-w-full text-center"
+    >
+      <!-- Logo -->
+      <img
+        src="./images/Finix Logo.png"
+        alt="Finix Logo"
+        class="mx-auto w-[150px] mb-6"
+      />
+
+      <!-- Title -->
+      <h1 class="text-2xl font-bold text-deepblue mb-2">Admin Login</h1>
+      <p class="text-graytext text-sm mb-6">
+        Please enter your admin credentials
+      </p>
+
+      <!-- Login Form -->
+      <form id="adminLoginForm" class="space-y-4 text-left">
+        <div>
+          <label class="text-graytext block mb-1 font-semibold">Email</label>
+          <input
+            id="adminEmail"
+            type="email"
+            placeholder="admin@example.com"
+            class="w-full p-2 border rounded-md focus:ring-2 focus:ring-lightblue outline-none"
+          />
+        </div>
+        <div>
+          <label class="text-graytext block mb-1 font-semibold">Password</label>
+          <input
+            id="adminPassword"
+            type="password"
+            placeholder="••••••••"
+            class="w-full p-2 border rounded-md focus:ring-2 focus:ring-lightblue outline-none"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-lightblue text-white py-2 rounded-md hover:bg-lightblue500 font-semibold transition-all"
+        >
+          Login
+        </button>
+      </form>
+
+      <!-- Error Message -->
+      <p id="errorMsg" class="text-red-500 text-sm mt-3 hidden">
+        Invalid email or password!
+      </p>
+
+      <!-- Back to Home -->
+      <a
+        href="index.html"
+        class="block mt-6 text-lightblue hover:text-lightblue500 text-sm font-bold"
+      >
+        ← Back to Home
+      </a>
+    </div>
+
+    <!-- JS Logic -->
+    <script>
+      document
+        .getElementById("adminLoginForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const email = document.getElementById("adminEmail").value.trim();
+          const pass = document.getElementById("adminPassword").value.trim();
+          const errorMsg = document.getElementById("errorMsg");
+
+          //login validation
+          const adminEmail = "admin@finix.com";
+          const adminPass = "Laksh@1920";
+
+          if (email === adminEmail && pass === adminPass) {
+            errorMsg.classList.add("hidden");
+            alert("Login successful!");
+            window.location.href = "admin-dashboard.html";
+          } else {
+            errorMsg.classList.remove("hidden");
+          }
+        });
+    </script>
+  </body>
+</html>
